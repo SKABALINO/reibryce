@@ -101,7 +101,7 @@ const remover=(table,row,warn)=>{const b=el('button','Remove','lk del');b.type='
 const patch=(id,b)=>act(async()=>{await api('/rest/v1/party_people?id=eq.'+encodeURIComponent(id),'PATCH',b);await load()});
 const openEd=new Set();
 const fam=v=>P.filter(p=>p.invite_id===v.id),label=ps=>ps.map(p=>p.name).join(', ')||'Empty invite',unnamed=p=>p.is_plus_one&&/^guest of |['’]s (guest|wife|husband|partner|kid|child)( \d+)?$/i.test(p.name);
-const VIA=['Text','Messenger','Instagram','WhatsApp','Viber','Email','Mailed card','Handed in person','Other'],day=d=>when(d+'T12:00');
+const VIA=['Text','Messenger','Instagram','Email','Mailed card','Handed in person','Other'],day=d=>when(d+'T12:00');
 const F={all:['All',()=>true],unsent:['Not sent',(ps,v)=>!v.sent_via],sent:['Sent, no reply',(ps,v)=>!!v.sent_via&&ps.every(p=>p.coming==null)],wait:['Not answered',(ps)=>ps.some(p=>p.coming==null)],seen:['Opened, no reply',(ps,v)=>!!v.opened_at&&ps.every(p=>p.coming==null)],yes:['Coming',ps=>ps.some(p=>p.coming)],no:['Can’t come',ps=>ps.some(p=>p.coming===false)],kids:['With kids',ps=>ps.some(p=>p.is_kid)]};
 const go=(v,id=cur)=>{location.hash=v==='events'||v==='new'?v:id+'/'+v};
 const goto_=(f,q)=>{flt=f;$('find').value=q||'';go('guests');draw()};
